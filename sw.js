@@ -13,3 +13,8 @@ self.addEventListener('notificationclick', function (e) {
     return clients.openWindow(url);
   }));
 });
+
+/* Mon Craft app: makes the site installable. Nothing is cached, so people always get the latest version. */
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
+self.addEventListener('fetch', function () { /* network as normal */ });
